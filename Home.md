@@ -1,5 +1,7 @@
 # TODOs:
 
+Prepare a 0.1 release for MelbJS talk on the 8th October
+
 ### Pomke
 
 * add documentation path to schemas
