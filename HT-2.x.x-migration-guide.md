@@ -2,11 +2,17 @@
 
 The current branch of Hudson-Taylor is 2.x.x and is a complete rewrite, it features numerous upgrades, fixes and features - therefore the old Hudson-Taylor has been **deprecated**.
 
+One of the main changes for HT2 is the separation of 'Transports' from the Service/Client code. This allows you to 'plug' different methods of communication in, and allows you to use multiple at the same time.
+
 The following snippets will show you how to upgrade your HT1.x code to HT2.x
 
 ---
 
 ## Client
+
+The code for instantiating a client has not changed much, only that you pass a new _transport_ as the second argument for adding a service.
+
+Note, the _remote_ function has been deprecated in favour of _call_ (they both have the same function signature)
 
 ### HT1.x
 
@@ -44,6 +50,8 @@ s.call("myServices", "echo", {
 ```
 
 ## Service
+
+Likewise, creating a service is pretty identical, the only difference is you have to pass the transport you wish to use as an argument when you instantiate a service. 
 
 ### HT1.x
 
@@ -84,6 +92,8 @@ service.listen(function(err) {
 ```
 
 ## Local Service
+
+For a local service, you need to instantiate a **Local** transport, and then pass the **same** instance to both the service, and client you create. 
 
 ### HT1.x
 
