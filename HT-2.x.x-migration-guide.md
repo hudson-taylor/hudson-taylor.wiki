@@ -31,7 +31,8 @@ s.remote("myServices", "echo", {
 var s = new ht.Client();
 
 s.add("myServices", new ht.Transports.HTTP({
-  path: "http://localhost:7001/"
+  host: "localhost",
+  port: 7001
 });
 
 s.call("myServices", "echo", {
@@ -49,5 +50,83 @@ s.call("myServices", "echo", {
 ```js
 
 var server = new ht.Server();
+server.add("myService", function(s, ready) {
+  s.on("echo", s.Object({
+    input: s.String()
+  }), function(data, callback) {
+    callback(null, data.input); // echo data back
+  });
+});
+
+server.listenHTTP({ port: 7001 });
+
+```
+
+### HT2.x
+
+```js
+
+var service = new ht.Service(new ht.Transport.HTTP({
+  host: "localhost",
+  port: 70001
+}));
+
+service.on("echo", {
+  input: s.String()
+}, function(data, callback) {
+  callback(null, data.input); // echo data back
+});
+
+service.listen(function(err) {
+  // check for error, obviously
+});
+
+```
+
+## Local Service
+
+### HT1.x
+
+```js
+
+var s = new ht.Services();
+
+s.connect("myService", new ht.LocalService("myService", function(s, done) {
+  s.on("echo", s.Object({
+    input: s.String()
+  }), function(data, callback) {
+    callback(null, data.input);
+  });
+});
+
+s.remote("myService", "echo", {
+  input: "hello"
+}, function(err, response) {
+  // response -> "hello"
+});
+
+```
+
+### HT2.x
+
+```js
+
+var transport = new ht.Transport.Local();
+
+var service = new ht.Service(transport);
+
+service.on("echo", {
+  input: s.String()
+}, function(data, callback) {
+  callback(null, data.input);
+});
+
+var client = new ht.Client();
+
+client.add("myService", transport);
+
+client.call("myService", "echo", "hello", function(err, response) {
+  // response -> "hello"
+});
 
 ```
